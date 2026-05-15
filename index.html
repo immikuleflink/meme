@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaarevikens Make it Meme</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:wght@400;600;700&display=swap');
+:root{--bg:#0c0c10;--s1:#16161c;--s2:#1e1e26;--s3:#26262f;--acc:#f0b429;--red:#e8364f;--grn:#3ecf6a;--txt:#efefef;--txt2:#909090;--bdr:rgba(255,255,255,0.08);--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+.scr{display:none;min-height:100vh;padding:2rem 1rem;flex-direction:column;align-items:center;justify-content:center}
+.scr.on{display:flex}
+.l1{font-family:'Bangers',cursive;font-size:2.6rem;letter-spacing:3px;color:var(--acc);display:block;text-align:center}
+.l2{font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:2px;color:var(--txt);display:block;text-align:center}
+.sub{color:var(--txt2);font-size:.9rem;text-align:center;letter-spacing:2px;margin-bottom:1.75rem;text-transform:uppercase}
+.card{background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r);padding:1.75rem;width:100%;max-width:460px}
+input[type=text],input[type=number],textarea{width:100%;background:var(--s2);border:1px solid var(--bdr);border-radius:7px;color:var(--txt);font-family:'DM Sans',sans-serif;font-size:.95rem;padding:.65rem .9rem;outline:none;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--acc)}
+label{font-size:.78rem;color:var(--txt2);margin-bottom:.35rem;display:block;text-transform:uppercase;letter-spacing:.5px}
+.f{margin-bottom:1.1rem}
+.tabs{display:flex;background:var(--s2);border-radius:7px;padding:3px;gap:3px;margin-bottom:1.2rem}
+.tab{flex:1;text-align:center;padding:.45rem;border-radius:5px;cursor:pointer;font-size:.875rem;color:var(--txt2);transition:all .15s;font-weight:600}
+.tab.on{background:var(--acc);color:#000;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.25rem;border-radius:7px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:700;transition:opacity .15s,transform .1s;letter-spacing:.3px}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.bp{background:var(--acc);color:#000}.bp:hover:not(:disabled){opacity:.88}
+.bg{background:var(--s2);color:var(--txt);border:1px solid var(--bdr)}.bg:hover{background:var(--s3)}
+.bfull{width:100%}.bsm{padding:.42rem .85rem;font-size:.8rem}
+.brow{display:flex;gap:.55rem;margin-top:.85rem;flex-wrap:wrap}
+.div{height:1px;background:var(--bdr);margin:1.1rem 0}
+.sec{font-family:'Bangers',cursive;font-size:1.1rem;letter-spacing:1.5px;margin-bottom:.6rem;color:var(--txt2)}
+.rcode{font-family:'Bangers',cursive;font-size:2.8rem;letter-spacing:10px;color:var(--acc);text-align:center;background:var(--s2);border-radius:7px;padding:.9rem;margin:.9rem 0;cursor:pointer;transition:background .15s}
+.rcode:hover{background:var(--s3)}
+.plist{display:flex;flex-direction:column;gap:.4rem;margin:.65rem 0}
+.pi{display:flex;align-items:center;gap:.65rem;background:var(--s2);border-radius:7px;padding:.5rem .9rem}
+.pav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.hbadge{margin-left:auto;font-size:.68rem;background:var(--acc);color:#000;border-radius:3px;padding:1px 6px;font-weight:700}
+.rdot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--grn)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.65rem;margin:.65rem 0}
+.pcard{background:var(--s2);border:2px solid var(--bdr);border-radius:var(--r);padding:.8rem;cursor:pointer;transition:all .15s;text-align:center}
+.pcard:hover{border-color:var(--acc)}.pcard.sel{border-color:var(--acc);background:rgba(240,180,41,.09)}
+.pcard-name{font-weight:700;font-size:.82rem}.pcard-cnt{font-size:.72rem;color:var(--txt2);margin-top:2px}
+.uzone{border:2px dashed var(--bdr);border-radius:var(--r);padding:1.4rem;text-align:center;cursor:pointer;transition:border-color .15s;margin:.65rem 0}
+.uzone:hover{border-color:var(--acc)}.uzone input{display:none}
+.uzl{font-weight:700;font-size:.85rem}.uzs{font-size:.72rem;color:var(--txt2);margin-top:4px}
+.smsg{text-align:center;color:var(--txt2);font-size:.83rem;margin:.35rem 0}
+.connbar{display:flex;align-items:center;gap:.5rem;font-size:.75rem;margin-bottom:.6rem;padding:.5rem .75rem;background:var(--s2);border-radius:6px}
+.cdot{width:9px;height:9px;border-radius:50%;background:var(--red);flex-shrink:0;transition:background .3s}
+.cdot.ok{background:var(--grn)}
+/* GAME */
+.topbar{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:620px;margin-bottom:1.1rem}
+.rndlbl{font-family:'Bangers',cursive;letter-spacing:1px;font-size:1rem;color:var(--txt2)}
+.pbar{height:4px;background:var(--s2);border-radius:2px;overflow:hidden;margin-top:4px;width:160px}
+.pfill{height:100%;background:var(--acc);border-radius:2px;transition:width .4s}
+.tring{position:relative;width:60px;height:60px;flex-shrink:0}
+.tring svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--s3);stroke-width:5}
+.ring-fg{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .5s linear,stroke .5s}
+.tnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bangers',cursive;font-size:1.3rem}
+.mwrap{position:relative;width:100%;max-width:580px;border-radius:var(--r);overflow:hidden;background:#111;margin-bottom:.75rem;aspect-ratio:4/3;user-select:none;touch-action:none}
+.mwrap img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.dcap{position:absolute;cursor:grab;padding:4px 8px;font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:1px;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;word-break:break-word;max-width:90%;text-align:center;background:rgba(0,0,0,.45);border-radius:4px;border:2px dashed transparent;min-width:50px;min-height:1.4em;line-height:1.2;transition:border-color .15s}
+.dcap:hover,.dcap.drag{border-color:var(--acc);cursor:grabbing}
+.posgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%;max-width:580px;margin-bottom:.75rem}
+.posbtn{background:var(--s2);border:1px solid var(--bdr);border-radius:5px;padding:.35rem;cursor:pointer;font-size:.69rem;color:var(--txt2);text-align:center;transition:all .15s}
+.posbtn:hover{border-color:var(--acc);color:var(--txt)}
+.cinput{width:100%;font-family:'Bangers',cursive;font-size:1.2rem;letter-spacing:1px;background:var(--s2);border:2px solid var(--acc);border-radius:7px;color:#fff;padding:.65rem .9rem;outline:none;resize:none;height:70px;text-align:center;margin-bottom:.75rem}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.55rem;margin:.55rem 0;max-height:210px;overflow-y:auto}
+.sitem{background:var(--s2);border:1px solid var(--bdr);border-radius:7px;padding:.6rem .5rem;cursor:pointer;text-align:center;transition:all .15s;font-size:.8rem}
+.sitem:hover{border-color:var(--acc);background:var(--s3)}.sitem.sel{border-color:var(--acc);background:rgba(240,180,41,.11)}
+.sitem .sn{font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selbar2{display:flex;align-items:center;gap:.55rem;background:var(--s2);border:1px solid var(--acc);border-radius:6px;padding:.4rem .75rem;font-size:.8rem;color:var(--acc);margin-top:.45rem}
+.selbar2 .rm{margin-left:auto;cursor:pointer;color:var(--txt2);font-weight:700;font-size:1.1rem;line-height:1}
+.subov{display:none;text-align:center;margin-top:1.4rem;padding:1.25rem;background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r);max-width:580px;width:100%}
+.subchk{font-family:'Bangers',cursive;font-size:1.5rem;color:var(--grn)}
+/* VOTING */
+.vcard{background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;width:100%;max-width:520px;margin:0 auto 1.4rem}
+.vmwrap{position:relative;background:#000;aspect-ratio:4/3}
+.vmwrap img{width:100%;height:100%;object-fit:contain;display:block}
+.vcap{position:absolute;font-family:'Bangers',cursive;font-size:1.6rem;letter-spacing:1px;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;background:rgba(0,0,0,.45);border-radius:4px;padding:4px 8px;text-align:center;max-width:90%;transform:translate(-50%,-50%)}
+.vfoot{padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.vauth{font-size:.8rem;color:var(--txt2)}
+.vbtns{display:flex;gap:.45rem}
+.vrct{display:flex;flex-direction:column;align-items:center;background:var(--s2);border:1px solid var(--bdr);border-radius:7px;padding:.45rem .65rem;cursor:pointer;transition:all .15s;font-size:.75rem;font-weight:700;min-width:54px}
+.vrct span{margin-top:2px;color:var(--txt2);font-size:.68rem}
+.vl{color:var(--grn)}.vl:hover,.vl.ch{border-color:var(--grn);background:rgba(62,207,106,.11)}
+.vm{color:var(--acc)}.vm:hover,.vm.ch{border-color:var(--acc);background:rgba(240,180,41,.11)}
+.vd{color:var(--red)}.vd:hover,.vd.ch{border-color:var(--red);background:rgba(232,54,79,.11)}
+.splaybar{display:flex;align-items:center;gap:.45rem;background:var(--s2);border:1px solid var(--acc);border-radius:5px;padding:.35rem .7rem;font-size:.78rem;color:var(--acc);margin:.35rem 0;cursor:pointer}
+.splaybar:hover{background:var(--s3)}
+/* SCORES */
+.srow{display:flex;align-items:center;gap:.8rem;padding:.65rem .9rem;border-radius:7px;margin-bottom:.4rem;background:var(--s2)}
+.srnk{font-family:'Bangers',cursive;font-size:1.55rem;color:var(--txt2);min-width:1.7rem;text-align:center}
+.srnk.g{color:#f5c542}.srnk.s{color:#c0c0c0}.srnk.b{color:#cd7f32}
+.spts{margin-left:auto;font-family:'Bangers',cursive;font-size:1.3rem;color:var(--acc)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:.9rem;margin:1.4rem 0}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.pblk{width:90px;border-radius:7px 7px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:.65rem;padding-top:.5rem}
+.p1b{height:140px;background:linear-gradient(180deg,#c8930a,#8a6318)}.p2b{height:95px;background:linear-gradient(180deg,#888,#5a5a5a)}.p3b{height:65px;background:linear-gradient(180deg,#a05a20,#6a3e18)}
+.pnm{font-size:.74rem;font-weight:700;text-align:center;padding:0 4px}.ppt{font-family:'Bangers',cursive;font-size:1rem}
+.lsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.45rem;margin:.55rem 0;max-height:150px;overflow-y:auto}
+.lsitem{background:var(--s2);border:1px solid var(--bdr);border-radius:6px;padding:.5rem;font-size:.75rem;text-align:center;cursor:pointer;transition:all .15s}
+.lsitem:hover{border-color:var(--acc)}
+.lsn{font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px}
+.cw{position:fixed;inset:0;pointer-events:none;z-index:999}
+.cp{position:absolute;width:9px;height:14px;top:-20px;animation:cfall linear forwards;border-radius:2px}
+@keyframes cfall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.toast{position:fixed;bottom:1.75rem;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--acc);border-radius:8px;padding:.65rem 1.3rem;font-size:.875rem;z-index:9999;animation:fup .22s ease;white-space:nowrap;max-width:90vw;color:var(--txt)}
+@keyframes fup{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div id="scr-start" class="scr on">
+  <span class="l1">Kaarevikens</span>
+  <span class="l2">Make it Meme</span>
+  <div class="sub">Eksplosiv Glede!!</div>
+  <div class="card">
+    <div class="connbar"><div class="cdot" id="cdot"></div><span id="ctxt">Kobler til server...</span></div>
+    <div class="f"><label>Brukernavn</label><input type="text" id="inp-name" placeholder="Skriv inn navnet ditt" maxlength="18"></div>
+    <div class="tabs">
+      <div class="tab on" id="t-create" onclick="swTab('create')">Lag rom</div>
+      <div class="tab" id="t-join" onclick="swTab('join')">Join rom</div>
+    </div>
+    <div id="pane-create">
+      <div class="f"><label>Antall runder</label><input type="number" id="inp-rounds" value="3" min="1" max="10"></div>
+      <div class="f"><label>Tid per runde (sekunder)</label><input type="number" id="inp-time" value="60" min="20" max="180"></div>
+      <button class="btn bp bfull" onclick="createRoom()">Lag rom</button>
+    </div>
+    <div id="pane-join" style="display:none">
+      <div class="f"><label>Rom-kode</label><input type="text" id="inp-code" placeholder="XXXXXX" maxlength="6" style="text-transform:uppercase;letter-spacing:6px;font-size:1.3rem;text-align:center"></div>
+      <button class="btn bp bfull" onclick="joinRoom()">Bli med</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div id="scr-lobby" class="scr" style="justify-content:flex-start;padding-top:2rem">
+  <span class="l1" style="font-size:1.9rem">Kaarevikens Make it Meme</span>
+  <div class="sub" style="margin-bottom:.9rem;font-size:.8rem">Venter pa spillere</div>
+  <div class="card" style="max-width:540px">
+    <div class="sec">Rom-kode</div>
+    <div class="rcode" id="disp-code" onclick="copyCode()" title="Klikk for a kopiere">------</div>
+    <div class="smsg">Klikk pa koden for a kopiere — del med venner!</div>
+    <div class="div"></div>
+    <div class="sec">Spillere (<span id="p-count">0</span>)</div>
+    <div class="plist" id="p-list"></div>
+    <div class="div"></div>
+    <div class="sec">Meme-pakker</div>
+    <div class="pgrid" id="pack-grid"></div>
+    <div class="uzone" onclick="document.getElementById('img-up').click()">
+      <input type="file" id="img-up" multiple accept="image/*" onchange="uploadImgs(event)">
+      <div class="uzl">Last opp bilder til eget album</div>
+      <div class="uzs">PNG, JPG, GIF</div>
+    </div>
+    <div class="div"></div>
+    <div class="sec">Lyd-album</div>
+    <div class="uzone" onclick="document.getElementById('snd-up').click()">
+      <input type="file" id="snd-up" multiple accept="audio/*" onchange="uploadSounds(event)">
+      <div class="uzl">Last opp lydklipp</div>
+      <div class="uzs">MP3, WAV, OGG</div>
+    </div>
+    <div class="lsgrid" id="lobby-sounds"></div>
+    <div id="host-ctrl" style="display:none;margin-top:.9rem">
+      <button class="btn bp bfull" onclick="startGame()">Start spillet</button>
+    </div>
+    <div id="guest-wait" style="display:none;text-align:center;color:var(--txt2);padding:.5rem;font-size:.875rem">Venter pa at verten starter...</div>
+    <button class="btn bg bfull" style="margin-top:.6rem" onclick="leaveRoom()">Forlat rom</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="scr-game" class="scr" style="justify-content:flex-start;padding-top:1.5rem">
+  <div class="topbar">
+    <div>
+      <div class="rndlbl" id="rnd-lbl">Runde 1 av 3</div>
+      <div class="pbar"><div class="pfill" id="rnd-prog" style="width:33%"></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:.9rem">
+      <div class="tring">
+        <svg viewBox="0 0 60 60" width="60" height="60">
+          <circle class="ring-bg" cx="30" cy="30" r="24"/>
+          <circle class="ring-fg" id="rfg" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"/>
+        </svg>
+        <div class="tnum" id="tdsp">60</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:.72rem;color:var(--txt2)">Poeng</div>
+        <div style="font-family:'Bangers',cursive;font-size:1.4rem;color:var(--acc)" id="my-score">0</div>
+      </div>
+    </div>
+  </div>
+  <div class="mwrap" id="mwrap"><img id="mimg" src="" alt="Meme"><div class="dcap" id="dcap">Din tekst her</div></div>
+  <div class="posgrid">
+    <div class="posbtn" onclick="snap('tl')">Opp venstre</div>
+    <div class="posbtn" onclick="snap('tc')">Opp senter</div>
+    <div class="posbtn" onclick="snap('tr')">Opp hoyre</div>
+    <div class="posbtn" onclick="snap('ml')">Midt venstre</div>
+    <div class="posbtn" onclick="snap('mc')">Midt senter</div>
+    <div class="posbtn" onclick="snap('mr')">Midt hoyre</div>
+    <div class="posbtn" onclick="snap('bl')">Bunn venstre</div>
+    <div class="posbtn" onclick="snap('bc')">Bunn senter</div>
+    <div class="posbtn" onclick="snap('br')">Bunn hoyre</div>
+  </div>
+  <div style="width:100%;max-width:580px">
+    <textarea class="cinput" id="cinput" placeholder="Skriv caption her..." maxlength="120" oninput="onCapIn()"></textarea>
+    <div class="sec">Lyd (valgfritt)</div>
+    <div class="sgrid" id="sgrid"></div>
+    <div id="selbar"></div>
+    <div class="brow">
+      <button class="btn bp" style="flex:1" id="sbtn" onclick="submitMeme()">Send inn</button>
+      <button class="btn bg bsm" id="prev-snd" style="display:none" onclick="prevSnd()">Spill av lyd</button>
+    </div>
+  </div>
+  <div class="subov" id="subov">
+    <div class="subchk">Sendt inn!</div>
+    <div class="smsg" id="wait-cnt">Venter pa andre...</div>
+  </div>
+</div>
+
+<!-- VOTING -->
+<div id="scr-voting" class="scr" style="justify-content:flex-start;padding-top:1.5rem">
+  <div class="topbar" style="max-width:520px">
+    <div>
+      <div class="rndlbl" id="v-rnd-lbl">Stemming - Runde 1</div>
+      <div class="smsg" style="text-align:left" id="v-prog">Meme 1 av 4</div>
+    </div>
+    <div style="display:flex;gap:.4rem">
+      <button class="btn bg bsm" onclick="prevV()">Forrige</button>
+      <button class="btn bg bsm" onclick="nextV()">Neste</button>
+    </div>
+  </div>
+  <div class="vcard" id="vcard">
+    <div class="vmwrap"><img id="vimg" src="" alt=""><div class="vcap" id="vcap"></div></div>
+    <div class="vfoot">
+      <div><div class="vauth" id="vauth"></div><div id="vsnd" style="display:none" class="splaybar" onclick="playVS()">Spill av lydklipp</div></div>
+      <div class="vbtns">
+        <div class="vrct vl" id="vl" onclick="castVote('like')">Bra<span>Like</span></div>
+        <div class="vrct vm" id="vm" onclick="castVote('meh')">Ok<span>Meh</span></div>
+        <div class="vrct vd" id="vd" onclick="castVote('dislike')">Nei<span>Dislike</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="v-done" style="display:none;text-align:center;padding:1rem"><div class="sec">Du har stemt pa alle!</div><div class="smsg">Venter pa andre...</div></div>
+  <button class="btn bp" id="show-sc" onclick="showRoundScores()" style="display:none;margin-top:.75rem">Se resultater</button>
+</div>
+
+<!-- ROUND SCORES -->
+<div id="scr-rsc" class="scr">
+  <span class="l1" style="font-size:1.9rem;margin-bottom:.5rem">Rundepoeng</span>
+  <div class="card" style="max-width:460px;margin-top:.75rem">
+    <div class="sec" id="rsc-title">Runde 1</div>
+    <div id="rsc-list"></div>
+    <div class="div"></div>
+    <button class="btn bp bfull" id="nxt-btn" onclick="nextRound()">Neste runde</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div id="scr-final" class="scr">
+  <div class="cw" id="cwrap"></div>
+  <span class="l1" style="font-size:2.2rem;margin-bottom:.5rem">Vinnere!</span>
+  <div class="podium" id="podium"></div>
+  <div class="card" style="max-width:460px">
+    <div class="sec">Endelig stillingen</div>
+    <div id="final-list"></div>
+    <div class="div"></div>
+    <button class="btn bp bfull" onclick="playAgain()">Spill igjen</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
